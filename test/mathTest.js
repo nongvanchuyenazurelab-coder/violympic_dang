@@ -6,18 +6,20 @@ import {
   evaluateAnswer,
   calculateMatrixRanks,
   gradeMatrixOrder,
-  gradeVerticalMath
+  gradeVerticalMath,
+  gradeDragDropSlots,
+  gradeMultiSelect
 } from '../src/utils/mathEvaluator.js'
 
 import {
-  generateMatrixOrderQuestion,
   generateVerticalMathQuestion,
   generateMissingComponentQuestion,
   generateWordProblemQuestion,
   generateDigitRiddleQuestion,
   generateCountingQuestion,
   generateMeasurementQuestion,
-  generateExamByConfig
+  generateExamByConfig,
+  ARENA_12_GENERATORS
 } from '../src/utils/questionGenerator.js'
 
 import { QUESTIONS_BANK, ROUNDS_METADATA } from '../src/data/questionsData.js'
@@ -112,13 +114,15 @@ for (let i = 0; i < 20; i++) {
   assert(!isNaN(countVal) && countVal >= 0, `Sinh câu đếm số chính xác (lần ${i + 1})`)
 }
 
-// Test Matrix Generator
-const genMat = generateMatrixOrderQuestion(16)
-assert(genMat.items.length === 16, 'Sinh ma trận đủ 16 ô cho Bài 1')
-
-// Test Exam Generator
-const customExam = generateExamByConfig({ count: 10, type: 'mixed' })
-assert(customExam.questions.length >= 10, 'Tạo đề thi tổng hợp đầy đủ số câu yêu cầu')
+// Test Exam Generator (and verify matrix_order is completely removed)
+const customExam = generateExamByConfig({ count: 15, type: 'mixed' })
+assert(customExam.questions.length === 15, 'Tạo đề thi tổng hợp đầy đủ số câu yêu cầu')
+assert(
+  customExam.questions.every(q => q.type !== 'matrix_order') &&
+  QUESTIONS_BANK.every(q => q.type !== 'matrix_order') &&
+  PRACTICE_EXAMS.every(e => e.questions.every(q => q.type !== 'matrix_order')),
+  'Đã xóa hoàn toàn dạng câu hỏi bảng số tăng dần (matrix_order)'
+)
 
 // 5. KIỂM THỬ NGÂN HÀNG CÂU HỎI GỐC (questionsData.js)
 console.log('\n5. Kiểm thử Ngân hàng câu hỏi:')
@@ -166,6 +170,29 @@ PRACTICE_EXAMS.forEach((exam, idx) => {
 
 assert(totalPracticeQuestions === 150, 'Tổng cộng đúng 150 câu hỏi qua 10 đề luyện tập')
 assert(practiceErrors === 0, '100% câu hỏi trong 10 đề đều đạt chuẩn cấu trúc dữ liệu và lời giải')
+
+// 8. KIỂM THỬ 12 DẠNG TOÁN ĐẤU TRƯỜNG MỚI (Arena 12 Interactive Types)
+console.log('\n8. Kiểm thử 12 Dạng Toán Đấu Trường Trực Tuyến Mới:')
+assert(ARENA_12_GENERATORS.length === 12, 'Có đầy đủ đúng 12 bộ sinh câu hỏi Đấu trường mới')
+
+ARENA_12_GENERATORS.forEach((gen, idx) => {
+  const q = gen()
+  assert(Boolean(q.id && q.content && q.explanation), `Dạng ${idx + 1} sinh câu hỏi hợp lệ (${q.type})`)
+  if (q.type === 'drag_drop_slots') {
+    const ansObj = {}
+    q.slots.forEach(s => { ansObj[s.id] = s.targetVal })
+    const res = gradeDragDropSlots(ansObj, q.slots)
+    assert(res.isFullyCorrect && res.score === 10, `Chấm đúng dạng kéo thả (${q.section})`)
+  } else if (q.type === 'multi_select') {
+    const res = gradeMultiSelect(q.correctAnswer, q.correctAnswer)
+    assert(res.isCorrect && res.score === 10, `Chấm đúng dạng chọn nhiều đáp án (${q.section})`)
+    const wrongRes = gradeMultiSelect(['opt_wrong'], q.correctAnswer)
+    assert(!wrongRes.isCorrect, 'Phát hiện sai khi chọn thiếu/sai ở dạng chọn nhiều đáp án')
+  }
+})
+
+const arenaExam = generateExamByConfig({ type: 'arena12', count: 24, title: 'Đấu trường 24 câu' })
+assert(arenaExam.questions.length === 24, 'Tạo đề Đấu trường 12 dạng đủ 24 câu hỏi')
 
 console.log('\n==================================================')
 console.log(`🎉 KẾT QUẢ: ĐÃ VƯỢT QUA ${passedTests}/${totalTests} BÀI KIỂM THỬ TỰ ĐỘNG!`)

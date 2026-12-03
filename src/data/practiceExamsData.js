@@ -63,8 +63,22 @@ export const PRACTICE_EXAMS = [
         "content": "Quan sát các phép tính hoa quả bên dưới. Biết 🍎 + 🍎 = 10 và 🍎 + 🍌 = 8. Hỏi quả chuối 🍌 có giá trị bằng bao nhiêu?",
         "diagram": {
           "type": "fruit_equation",
-          "sumApples": 10,
-          "sumMixed": 11
+          "equations": [
+            {
+              "lhs": [
+                "🍎",
+                "🍎"
+              ],
+              "rhs": 10
+            },
+            {
+              "lhs": [
+                "🍎",
+                "🍌"
+              ],
+              "rhs": 8
+            }
+          ]
         },
         "correctAnswer": "3",
         "hint": "Hai quả táo giống nhau cộng lại bằng 10 nên 1 quả táo bằng 5. Lấy 8 - 5 để tìm quả chuối.",
@@ -79,8 +93,26 @@ export const PRACTICE_EXAMS = [
         "content": "Một đĩa cân bên trái đặt 1 quả dưa hấu, đĩa cân bên phải đặt 3 quả cân loại 2kg thì cân thăng bằng (như hình bên dưới). Hỏi quả dưa hấu nặng bao nhiêu ki-lô-gam? ........ kg.",
         "diagram": {
           "type": "balance_scale",
-          "weight": 2,
-          "count": 3
+          "left": [
+            {
+              "icon": "🍉",
+              "label": "Dưa hấu"
+            }
+          ],
+          "right": [
+            {
+              "icon": "⚖️",
+              "label": "2kg"
+            },
+            {
+              "icon": "⚖️",
+              "label": "2kg"
+            },
+            {
+              "icon": "⚖️",
+              "label": "2kg"
+            }
+          ]
         },
         "correctAnswer": "6",
         "hint": "Vì cân thăng bằng nên quả dưa hấu nặng bằng tổng cân nặng của 3 quả cân 2kg: 2 + 2 + 2 = ?",
@@ -95,7 +127,7 @@ export const PRACTICE_EXAMS = [
         "content": "Đồng hồ bên dưới đang chỉ 9 giờ đúng. Hỏi 2 giờ trước, đồng hồ chỉ mấy giờ? ........ giờ.",
         "diagram": {
           "type": "clock_face",
-          "hour": 2
+          "hour": 9
         },
         "correctAnswer": "7",
         "hint": "2 giờ trước là lùi về trước: lấy 9 - 2 = ?",
@@ -142,8 +174,18 @@ export const PRACTICE_EXAMS = [
         "content": "Trong sân có 3 con gà và 2 con chó (như hình bên dưới). Hỏi có tất cả bao nhiêu cái chân? ........ cái chân.",
         "diagram": {
           "type": "animals_legs",
-          "chickens": 3,
-          "dogs": 2
+          "groups": [
+            {
+              "icon": "🐔",
+              "count": 3,
+              "label": "3 con gà"
+            },
+            {
+              "icon": "🐶",
+              "count": 2,
+              "label": "2 con chó"
+            }
+          ]
         },
         "correctAnswer": "14",
         "hint": "Mỗi con gà có 2 chân (3 con gà: 2 + 2 + 2 = 6 chân). Mỗi con chó có 4 chân (2 con chó: 4 + 4 = 8 chân). Cộng lại: 6 + 8.",
@@ -179,7 +221,9 @@ export const PRACTICE_EXAMS = [
         "diagram": {
           "type": "calendar_day",
           "weekday": "Thứ Ba",
-          "day": 8
+          "day": 8,
+          "targetWeekday": "Thứ Ba",
+          "targetLabel": "Tuần sau"
         },
         "correctAnswer": "15",
         "hint": "Một tuần lễ có 7 ngày: lấy 8 + 7.",
@@ -239,7 +283,11 @@ export const PRACTICE_EXAMS = [
         "explanation": "Nếu chia mỗi bạn 4 viên kẹo thì hết: 4 + 4 + 4 = 12 (viên kẹo).\nSố viên kẹo còn thừa lại là: 14 - 12 = 2 (viên kẹo).",
         "diagram": {
           "type": "candy_sharing",
-          "total": 14
+          "total": 14,
+          "groups": 3,
+          "itemIcon": "🍬",
+          "itemName": "viên kẹo",
+          "groupName": "bạn"
         }
       },
       {
@@ -279,10 +327,10 @@ export const PRACTICE_EXAMS = [
         "diagram": {
           "type": "train_sequence",
           "seq": [
-            2,
+            1,
             4,
-            6,
-            8
+            7,
+            10
           ]
         },
         "correctAnswer": "13",
@@ -312,8 +360,22 @@ export const PRACTICE_EXAMS = [
         "content": "Quan sát hình vẽ: Biết 🍎 + 🍎 = 16 và 🍎 + 🍌 = 12. Hỏi quả chuối 🍌 có giá trị bằng bao nhiêu?",
         "diagram": {
           "type": "fruit_equation",
-          "sumApples": 16,
-          "sumMixed": 11
+          "equations": [
+            {
+              "lhs": [
+                "🍎",
+                "🍎"
+              ],
+              "rhs": 16
+            },
+            {
+              "lhs": [
+                "🍎",
+                "🍌"
+              ],
+              "rhs": 12
+            }
+          ]
         },
         "correctAnswer": "4",
         "hint": "Hai quả táo giống nhau bằng 16 nên 1 quả táo bằng 8 (8 + 8 = 16). Quả chuối = 12 - 8.",
@@ -328,8 +390,22 @@ export const PRACTICE_EXAMS = [
         "content": "Một quả dưa hấu đặt ở đĩa cân bên trái thăng bằng với 2 quả cân loại 5kg ở đĩa cân bên phải. Hỏi quả dưa hấu nặng bao nhiêu ki-lô-gam? ........ kg.",
         "diagram": {
           "type": "balance_scale",
-          "weight": 2,
-          "count": 3
+          "left": [
+            {
+              "icon": "🍉",
+              "label": "Dưa hấu"
+            }
+          ],
+          "right": [
+            {
+              "icon": "⚖️",
+              "label": "5kg"
+            },
+            {
+              "icon": "⚖️",
+              "label": "5kg"
+            }
+          ]
         },
         "correctAnswer": "10",
         "hint": "2 quả cân loại 5kg: 5 + 5 = ?",
@@ -344,7 +420,7 @@ export const PRACTICE_EXAMS = [
         "content": "Đồng hồ bên dưới đang chỉ 7 giờ đúng. Hỏi 3 giờ sau, đồng hồ sẽ chỉ mấy giờ? ........ giờ.",
         "diagram": {
           "type": "clock_face",
-          "hour": 9
+          "hour": 7
         },
         "correctAnswer": "10",
         "hint": "3 giờ sau là cộng thêm: 7 + 3 = ?",
@@ -362,9 +438,10 @@ export const PRACTICE_EXAMS = [
         "explanation": "Số bạn trong hàng là: 5 + 4 - 1 = 8 (bạn).\n(Hoặc: phía trước Nam có 4 bạn, phía sau Nam có 3 bạn, cộng bạn Nam: 4 + 3 + 1 = 8 bạn).",
         "diagram": {
           "type": "lineup",
-          "front": 4,
-          "name": "Lan",
-          "back": 5
+          "mode": "mystery",
+          "name": "Nam",
+          "frontLabel": "Thứ 5 từ trên xuống",
+          "backLabel": "Thứ 4 từ dưới lên"
         }
       },
       {
@@ -378,14 +455,13 @@ export const PRACTICE_EXAMS = [
         "hint": "Để hai bạn bằng nhau, An chỉ cần cho Bình một nửa số bi nhiều hơn: 6 : 2 = ?",
         "explanation": "Số viên bi An cần cho Bình để hai bạn bằng nhau là: 6 : 2 = 3 (viên bi).",
         "diagram": {
-          "type": "candy_sharing",
-          "total": 14,
-          "each": 4,
-          "students": [
-            "Bạn An",
-            "Bạn Bình",
-            "Bạn Chi"
-          ]
+          "type": "equalize_items",
+          "icon": "🔮",
+          "label1": "An",
+          "count1": "Nhiều hơn 6",
+          "label2": "Bình",
+          "count2": "Ít hơn 6",
+          "unit": "viên bi"
         }
       },
       {
@@ -397,8 +473,18 @@ export const PRACTICE_EXAMS = [
         "content": "Trong sân có 4 con gà và 1 con chó. Hỏi có tất cả bao nhiêu cái chân? ........ cái chân.",
         "diagram": {
           "type": "animals_legs",
-          "chickens": 3,
-          "dogs": 2
+          "groups": [
+            {
+              "icon": "🐔",
+              "count": 4,
+              "label": "4 con gà"
+            },
+            {
+              "icon": "🐶",
+              "count": 1,
+              "label": "1 con chó"
+            }
+          ]
         },
         "correctAnswer": "12",
         "hint": "4 con gà có: 2 + 2 + 2 + 2 = 8 chân. 1 con chó có 4 chân. Tổng: 8 + 4.",
@@ -421,7 +507,21 @@ export const PRACTICE_EXAMS = [
         "hint": "Minh > Đức > Thắng.",
         "explanation": "Thứ tự tốc độ chạy: Minh nhanh hơn Đức, Đức nhanh hơn Thắng.\nVậy bạn chạy nhanh nhất là Minh.",
         "diagram": {
-          "type": "animals_height"
+          "type": "logic_comparison",
+          "items": [
+            {
+              "icon": "🏃",
+              "label": "Minh"
+            },
+            {
+              "icon": "🏃",
+              "label": "Đức"
+            },
+            {
+              "icon": "🏃",
+              "label": "Thắng"
+            }
+          ]
         }
       },
       {
@@ -436,8 +536,11 @@ export const PRACTICE_EXAMS = [
         "explanation": "Thứ Năm của tuần trước là ngày: 10 - 7 = 3.",
         "diagram": {
           "type": "calendar_day",
-          "weekday": "Thứ Ba",
-          "day": 8
+          "weekday": "Thứ Năm",
+          "day": 10,
+          "targetWeekday": "Thứ Năm",
+          "targetLabel": "Tuần trước",
+          "direction": "prev"
         }
       },
       {
@@ -468,8 +571,8 @@ export const PRACTICE_EXAMS = [
         "hint": "Số nhát cắt = Số đoạn - 1 = 6 - 1.",
         "explanation": "Để cắt một sợi dây thành 6 đoạn, ta cần cắt: 6 - 1 = 5 (nhát kéo).",
         "diagram": {
-          "type": "wood_cutting",
-          "parts": 5
+          "type": "rope_cutting",
+          "parts": 6
         }
       },
       {
@@ -495,13 +598,11 @@ export const PRACTICE_EXAMS = [
         "explanation": "Mỗi người nhận 5 cái bánh thì hết 10 cái.\nMẹ còn thừa lại: 11 - 10 = 1 (cái bánh).",
         "diagram": {
           "type": "candy_sharing",
-          "total": 14,
-          "each": 4,
-          "students": [
-            "Bạn An",
-            "Bạn Bình",
-            "Bạn Chi"
-          ]
+          "total": 11,
+          "groups": 2,
+          "itemIcon": "🧁",
+          "itemName": "cái bánh",
+          "groupName": "anh em"
         }
       },
       {
@@ -512,8 +613,9 @@ export const PRACTICE_EXAMS = [
         "type": "fill_blank",
         "content": "Một bạn nhỏ xếp được một kim tự tháp gồm 8 khối lập phương. Bạn ấy gắn thêm 4 khối lập phương nữa. Hỏi chiếc tháp có tất cả bao nhiêu khối? ........ khối.",
         "diagram": {
-          "type": "cubes_stack",
-          "total": 10
+          "type": "cubes_add",
+          "initial": 8,
+          "added": 4
         },
         "correctAnswer": "12",
         "hint": "Lấy 8 khối ban đầu cộng thêm 4 khối mới.",
@@ -541,10 +643,10 @@ export const PRACTICE_EXAMS = [
         "diagram": {
           "type": "train_sequence",
           "seq": [
-            2,
-            4,
-            6,
-            8
+            5,
+            10,
+            15,
+            20
           ]
         },
         "correctAnswer": "25",
@@ -580,8 +682,22 @@ export const PRACTICE_EXAMS = [
         "content": "Biết 🍎 + 🍎 = 12 và 🍎 + 🍌 = 11. Hỏi quả chuối 🍌 có giá trị bằng bao nhiêu?",
         "diagram": {
           "type": "fruit_equation",
-          "sumApples": 12,
-          "sumMixed": 11
+          "equations": [
+            {
+              "lhs": [
+                "🍎",
+                "🍎"
+              ],
+              "rhs": 12
+            },
+            {
+              "lhs": [
+                "🍎",
+                "🍌"
+              ],
+              "rhs": 11
+            }
+          ]
         },
         "correctAnswer": "5",
         "hint": "🍎 + 🍎 = 12 nên 🍎 = 6. Quả chuối = 11 - 6.",
@@ -599,8 +715,22 @@ export const PRACTICE_EXAMS = [
         "explanation": "Con ngỗng nặng bằng 2 con vịt nên cân nặng của ngỗng là: 2 + 2 = 4 (kg).",
         "diagram": {
           "type": "balance_scale",
-          "weight": 2,
-          "count": 3
+          "left": [
+            {
+              "icon": "🦢",
+              "label": "1 con ngỗng"
+            }
+          ],
+          "right": [
+            {
+              "icon": "🦆",
+              "label": "Vịt (2kg)"
+            },
+            {
+              "icon": "🦆",
+              "label": "Vịt (2kg)"
+            }
+          ]
         }
       },
       {
@@ -612,7 +742,7 @@ export const PRACTICE_EXAMS = [
         "content": "Đồng hồ chỉ 11 giờ trưa. Hỏi 4 giờ trước đó là mấy giờ sáng? ........ giờ.",
         "diagram": {
           "type": "clock_face",
-          "hour": 4
+          "hour": 11
         },
         "correctAnswer": "7",
         "hint": "Lấy 11 - 4 = ?",
@@ -630,9 +760,11 @@ export const PRACTICE_EXAMS = [
         "explanation": "Số bạn đứng phía sau bạn Tuấn là: 12 - 7 = 5 (bạn).",
         "diagram": {
           "type": "lineup",
-          "front": 4,
-          "name": "Lan",
-          "back": 5
+          "mode": "mystery",
+          "totalLabel": "Tổng cộng: 12 bạn",
+          "name": "Tuấn",
+          "frontLabel": "Đứng thứ 7 từ đầu",
+          "backLabel": "? bạn phía sau"
         }
       },
       {
@@ -662,8 +794,18 @@ export const PRACTICE_EXAMS = [
         "explanation": "2 con gà có: 2 + 2 = 4 (chân).\n3 con thỏ có: 4 + 4 + 4 = 12 (chân).\nTất cả có: 4 + 12 = 16 (chân).",
         "diagram": {
           "type": "animals_legs",
-          "chickens": 3,
-          "dogs": 2
+          "groups": [
+            {
+              "icon": "🐔",
+              "count": 2,
+              "label": "2 con gà"
+            },
+            {
+              "icon": "🐰",
+              "count": 3,
+              "label": "3 con thỏ"
+            }
+          ]
         }
       },
       {
@@ -683,7 +825,21 @@ export const PRACTICE_EXAMS = [
         "hint": "Cam > Táo > Mận.",
         "explanation": "Thứ tự cân nặng giảm dần: Cam > Táo > Mận. Quả nhẹ nhất là quả mận.",
         "diagram": {
-          "type": "animals_height"
+          "type": "logic_comparison",
+          "items": [
+            {
+              "icon": "🍊",
+              "label": "Quả cam"
+            },
+            {
+              "icon": "🍎",
+              "label": "Quả táo"
+            },
+            {
+              "icon": "🫐",
+              "label": "Quả mận"
+            }
+          ]
         }
       },
       {
@@ -698,8 +854,11 @@ export const PRACTICE_EXAMS = [
         "explanation": "Hôm nay là thứ Hai -> Ngày mai là thứ Ba -> Ngày kia là thứ Tư.",
         "diagram": {
           "type": "calendar_day",
-          "weekday": "Thứ Ba",
-          "day": 8
+          "weekday": "Thứ Hai",
+          "day": "Hôm nay",
+          "targetWeekday": "?",
+          "targetDay": "Ngày kia",
+          "targetLabel": "+ 2 ngày"
         }
       },
       {
@@ -753,13 +912,11 @@ export const PRACTICE_EXAMS = [
         "explanation": "4 giỏ mỗi giỏ đựng 4 quả táo hết: 4 + 4 + 4 + 4 = 16 (quả).\nCòn thừa lại: 17 - 16 = 1 (quả táo).",
         "diagram": {
           "type": "candy_sharing",
-          "total": 14,
-          "each": 4,
-          "students": [
-            "Bạn An",
-            "Bạn Bình",
-            "Bạn Chi"
-          ]
+          "total": 17,
+          "groups": 4,
+          "itemIcon": "🍎",
+          "itemName": "quả táo",
+          "groupName": "giỏ"
         }
       },
       {
@@ -773,8 +930,7 @@ export const PRACTICE_EXAMS = [
         "hint": "Quan sát viên xúc xắc (con súc sắc) có các chấm từ 1 đến 6.",
         "explanation": "Hình lập phương (như viên xúc xắc) có đúng 6 mặt vuông.",
         "diagram": {
-          "type": "cubes_stack",
-          "total": 10
+          "type": "single_cube"
         }
       }
     ]
@@ -799,10 +955,10 @@ export const PRACTICE_EXAMS = [
         "diagram": {
           "type": "train_sequence",
           "seq": [
-            2,
-            4,
-            6,
-            8
+            10,
+            20,
+            30,
+            40
           ]
         },
         "correctAnswer": "50",
@@ -833,8 +989,22 @@ export const PRACTICE_EXAMS = [
         "content": "Biết 🍎 + 🍎 = 8 và 🍎 + 🍌 = 7. Hỏi quả chuối 🍌 có giá trị bằng bao nhiêu?",
         "diagram": {
           "type": "fruit_equation",
-          "sumApples": 12,
-          "sumMixed": 11
+          "equations": [
+            {
+              "lhs": [
+                "🍎",
+                "🍎"
+              ],
+              "rhs": 8
+            },
+            {
+              "lhs": [
+                "🍎",
+                "🍌"
+              ],
+              "rhs": 7
+            }
+          ]
         },
         "correctAnswer": "3",
         "hint": "🍎 + 🍎 = 8 nên 🍎 = 4. Quả chuối = 7 - 4.",
@@ -849,8 +1019,30 @@ export const PRACTICE_EXAMS = [
         "content": "Một đĩa cân đặt 1 quả dưa hấu, đĩa kia đặt 4 quả cân loại 2kg thì cân thăng bằng. Quả dưa hấu nặng bao nhiêu kg? ........ kg.",
         "diagram": {
           "type": "balance_scale",
-          "weight": 2,
-          "count": 3
+          "left": [
+            {
+              "icon": "🍉",
+              "label": "Dưa hấu"
+            }
+          ],
+          "right": [
+            {
+              "icon": "⚖️",
+              "label": "2kg"
+            },
+            {
+              "icon": "⚖️",
+              "label": "2kg"
+            },
+            {
+              "icon": "⚖️",
+              "label": "2kg"
+            },
+            {
+              "icon": "⚖️",
+              "label": "2kg"
+            }
+          ]
         },
         "correctAnswer": "8",
         "hint": "4 quả cân 2kg: 2 + 2 + 2 + 2 = ?",
@@ -865,7 +1057,7 @@ export const PRACTICE_EXAMS = [
         "content": "Đồng hồ chỉ 8 giờ sáng. Hỏi 3 giờ trước đó là mấy giờ? ........ giờ.",
         "diagram": {
           "type": "clock_face",
-          "hour": 9
+          "hour": 8
         },
         "correctAnswer": "5",
         "hint": "8 - 3 = 5.",
@@ -889,9 +1081,11 @@ export const PRACTICE_EXAMS = [
         "explanation": "Để đứng chính giữa hàng 9 bạn, phía trước Hà có 4 bạn, phía sau Hà có 4 bạn, và Hà ở vị trí thứ 5 (4 + 1 + 4 = 9).",
         "diagram": {
           "type": "lineup",
-          "front": 4,
-          "name": "Lan",
-          "back": 5
+          "mode": "mystery",
+          "totalLabel": "Tổng cộng: 9 bạn",
+          "name": "Hà (chính giữa)",
+          "frontLabel": "? bạn phía trước",
+          "backLabel": "? bạn phía sau"
         }
       },
       {
@@ -906,7 +1100,7 @@ export const PRACTICE_EXAMS = [
         "explanation": "Số đoạn gỗ nhận được là: 3 + 1 = 4 (đoạn gỗ).",
         "diagram": {
           "type": "wood_cutting",
-          "parts": 5
+          "cuts": 3
         }
       },
       {
@@ -918,8 +1112,18 @@ export const PRACTICE_EXAMS = [
         "content": "Có 5 con gà và 2 con chó. Tổng số chân của chúng là: ........ chân.",
         "diagram": {
           "type": "animals_legs",
-          "chickens": 3,
-          "dogs": 2
+          "groups": [
+            {
+              "icon": "🐔",
+              "count": 5,
+              "label": "5 con gà"
+            },
+            {
+              "icon": "🐶",
+              "count": 2,
+              "label": "2 con chó"
+            }
+          ]
         },
         "correctAnswer": "18",
         "hint": "5 con gà: 2 x 5 = 10 chân. 2 con chó: 4 + 4 = 8 chân. Tổng: 10 + 8.",
@@ -942,7 +1146,21 @@ export const PRACTICE_EXAMS = [
         "hint": "Bình > An > Chi.",
         "explanation": "Thứ tự cân nặng: Bình > An > Chi. Vậy bạn nặng nhất là Bình.",
         "diagram": {
-          "type": "animals_height"
+          "type": "logic_comparison",
+          "items": [
+            {
+              "icon": "👦",
+              "label": "Bình"
+            },
+            {
+              "icon": "👧",
+              "label": "An"
+            },
+            {
+              "icon": "👧",
+              "label": "Chi"
+            }
+          ]
         }
       },
       {
@@ -957,8 +1175,10 @@ export const PRACTICE_EXAMS = [
         "explanation": "Thứ Sáu tuần sau là ngày: 12 + 7 = 19.",
         "diagram": {
           "type": "calendar_day",
-          "weekday": "Thứ Ba",
-          "day": 8
+          "weekday": "Thứ Sáu",
+          "day": 12,
+          "targetWeekday": "Thứ Sáu",
+          "targetLabel": "Tuần sau"
         }
       },
       {
@@ -1012,7 +1232,11 @@ export const PRACTICE_EXAMS = [
         "explanation": "5 bạn mỗi bạn 3 chiếc hết 15 chiếc.\nCòn thừa lại: 19 - 15 = 4 (chiếc kẹo).",
         "diagram": {
           "type": "candy_sharing",
-          "total": 14
+          "total": 19,
+          "groups": 5,
+          "itemIcon": "🍬",
+          "itemName": "chiếc kẹo",
+          "groupName": "bạn"
         }
       },
       {
@@ -1023,8 +1247,8 @@ export const PRACTICE_EXAMS = [
         "type": "fill_blank",
         "content": "Một thanh dài được ghép từ 4 ô vuông nhỏ nằm ngang (như hình bên dưới). Trong hình có tất cả bao nhiêu hình chữ nhật?",
         "diagram": {
-          "type": "cubes_stack",
-          "total": 10
+          "type": "split_rect",
+          "count": 4
         },
         "correctAnswer": "10",
         "hint": "Ghép từ 1 ô (4 hình), 2 ô (3 hình), 3 ô (2 hình), 4 ô (1 hình): 4 + 3 + 2 + 1.",
@@ -1055,9 +1279,10 @@ export const PRACTICE_EXAMS = [
         "diagram": {
           "type": "train_sequence",
           "seq": [
+            1,
             2,
-            4,
-            6,
+            3,
+            5,
             8
           ]
         }
@@ -1091,8 +1316,22 @@ export const PRACTICE_EXAMS = [
         "content": "Biết 🍎 + 🍎 = 14 và 🍎 + 🍌 = 13. Hỏi giá trị của 🍌 là bao nhiêu?",
         "diagram": {
           "type": "fruit_equation",
-          "sumApples": 14,
-          "sumMixed": 11
+          "equations": [
+            {
+              "lhs": [
+                "🍎",
+                "🍎"
+              ],
+              "rhs": 14
+            },
+            {
+              "lhs": [
+                "🍎",
+                "🍌"
+              ],
+              "rhs": 13
+            }
+          ]
         },
         "correctAnswer": "6",
         "hint": "🍎 = 7 (vì 7 + 7 = 14). Chuối = 13 - 7.",
@@ -1110,8 +1349,26 @@ export const PRACTICE_EXAMS = [
         "explanation": "Quả bí đỏ nặng: 2 + 2 + 2 = 6 (kg).",
         "diagram": {
           "type": "balance_scale",
-          "weight": 2,
-          "count": 3
+          "left": [
+            {
+              "icon": "🎃",
+              "label": "Bí đỏ"
+            }
+          ],
+          "right": [
+            {
+              "icon": "🍐",
+              "label": "Dưa lê (2kg)"
+            },
+            {
+              "icon": "🍐",
+              "label": "Dưa lê (2kg)"
+            },
+            {
+              "icon": "🍐",
+              "label": "Dưa lê (2kg)"
+            }
+          ]
         }
       },
       {
@@ -1126,7 +1383,7 @@ export const PRACTICE_EXAMS = [
         "explanation": "10 giờ đêm lùi lại 5 giờ là 5 giờ chiều.",
         "diagram": {
           "type": "clock_face",
-          "hour": 9
+          "hour": 10
         }
       },
       {
@@ -1141,9 +1398,10 @@ export const PRACTICE_EXAMS = [
         "explanation": "Số bạn trong hàng là: 6 + 6 - 1 = 11 (bạn).",
         "diagram": {
           "type": "lineup",
-          "front": 4,
-          "name": "Lan",
-          "back": 5
+          "mode": "mystery",
+          "name": "Hùng",
+          "frontLabel": "Thứ 6 từ đầu",
+          "backLabel": "Thứ 6 từ cuối"
         }
       },
       {
@@ -1157,8 +1415,8 @@ export const PRACTICE_EXAMS = [
         "hint": "Số khoảng cách = Số cây - 1 = 5 - 1.",
         "explanation": "Giữa 5 cây trồng thành hàng có: 5 - 1 = 4 (khoảng cách).",
         "diagram": {
-          "type": "wood_cutting",
-          "parts": 5
+          "type": "trees_road",
+          "trees": 5
         }
       },
       {
@@ -1170,8 +1428,18 @@ export const PRACTICE_EXAMS = [
         "content": "Một đàn gà và thỏ đếm được có 3 con gà và 3 con thỏ. Hỏi có tất cả bao nhiêu cái chân? ........ cái chân.",
         "diagram": {
           "type": "animals_legs",
-          "chickens": 3,
-          "dogs": 2
+          "groups": [
+            {
+              "icon": "🐔",
+              "count": 3,
+              "label": "3 con gà"
+            },
+            {
+              "icon": "🐰",
+              "count": 3,
+              "label": "3 con thỏ"
+            }
+          ]
         },
         "correctAnswer": "18",
         "hint": "3 con gà: 6 chân. 3 con thỏ: 4 + 4 + 4 = 12 chân. Tổng: 6 + 12.",
@@ -1194,7 +1462,25 @@ export const PRACTICE_EXAMS = [
         "hint": "Bàng > Phượng > Xoài > Ổi.",
         "explanation": "Cây cao nhất là cây bàng.",
         "diagram": {
-          "type": "animals_height"
+          "type": "logic_comparison",
+          "items": [
+            {
+              "icon": "🌳",
+              "label": "Cây bàng"
+            },
+            {
+              "icon": "🌺",
+              "label": "Cây phượng"
+            },
+            {
+              "icon": "🥭",
+              "label": "Cây xoài"
+            },
+            {
+              "icon": "🍏",
+              "label": "Cây ổi"
+            }
+          ]
         }
       },
       {
@@ -1209,8 +1495,11 @@ export const PRACTICE_EXAMS = [
         "explanation": "Hôm qua là thứ Bảy -> Hôm nay là Chủ Nhật -> Ngày mai là thứ Hai.",
         "diagram": {
           "type": "calendar_day",
-          "weekday": "Thứ Ba",
-          "day": 8
+          "weekday": "Thứ Bảy",
+          "day": "Hôm qua",
+          "targetWeekday": "?",
+          "targetDay": "Ngày mai",
+          "targetLabel": "+ 2 ngày"
         }
       },
       {
@@ -1264,7 +1553,11 @@ export const PRACTICE_EXAMS = [
         "explanation": "Mỗi bạn nhận 5 cái kẹo hết 20 cái.\nSố kẹo còn thừa là: 23 - 20 = 3 (cái kẹo).",
         "diagram": {
           "type": "candy_sharing",
-          "total": 14
+          "total": 23,
+          "groups": 4,
+          "itemIcon": "🍬",
+          "itemName": "cái kẹo",
+          "groupName": "bạn"
         }
       },
       {
@@ -1278,8 +1571,7 @@ export const PRACTICE_EXAMS = [
         "hint": "4 đỉnh ở mặt trên và 4 đỉnh ở mặt dưới.",
         "explanation": "Hình lập phương có 8 đỉnh (4 đỉnh mặt trên và 4 đỉnh mặt dưới).",
         "diagram": {
-          "type": "cubes_stack",
-          "total": 10
+          "type": "single_cube"
         }
       }
     ]
@@ -1305,9 +1597,9 @@ export const PRACTICE_EXAMS = [
           "type": "train_sequence",
           "seq": [
             2,
-            4,
             6,
-            8
+            10,
+            14
           ]
         },
         "correctAnswer": "18",
@@ -1337,8 +1629,22 @@ export const PRACTICE_EXAMS = [
         "content": "Biết 🍎 + 🍎 = 18 và 🍎 + 🍌 = 15. Hỏi quả chuối 🍌 có giá trị bằng bao nhiêu?",
         "diagram": {
           "type": "fruit_equation",
-          "sumApples": 18,
-          "sumMixed": 11
+          "equations": [
+            {
+              "lhs": [
+                "🍎",
+                "🍎"
+              ],
+              "rhs": 18
+            },
+            {
+              "lhs": [
+                "🍎",
+                "🍌"
+              ],
+              "rhs": 15
+            }
+          ]
         },
         "correctAnswer": "6",
         "hint": "🍎 = 9 (vì 9 + 9 = 18). Chuối = 15 - 9.",
@@ -1356,8 +1662,26 @@ export const PRACTICE_EXAMS = [
         "explanation": "Cả hai đĩa cân đều có quả cân 2kg. Bỏ quả cân 2kg ở hai bên đi, quả dưa hấu sẽ thăng bằng với quả cân 5kg. Vậy quả dưa nặng 5 kg.",
         "diagram": {
           "type": "balance_scale",
-          "weight": 2,
-          "count": 3
+          "left": [
+            {
+              "icon": "🍉",
+              "label": "Dưa hấu"
+            },
+            {
+              "icon": "⚖️",
+              "label": "2kg"
+            }
+          ],
+          "right": [
+            {
+              "icon": "⚖️",
+              "label": "5kg"
+            },
+            {
+              "icon": "⚖️",
+              "label": "2kg"
+            }
+          ]
         }
       },
       {
@@ -1390,9 +1714,9 @@ export const PRACTICE_EXAMS = [
         "content": "Đứng trước bạn Mai có 6 bạn, đứng sau bạn Mai có 7 bạn. Hỏi hàng có tất cả bao nhiêu bạn? ........ bạn.",
         "diagram": {
           "type": "lineup",
-          "front": 4,
-          "name": "Lan",
-          "back": 5
+          "front": 6,
+          "name": "Mai",
+          "back": 7
         },
         "correctAnswer": "14",
         "hint": "6 bạn trước + Mai + 7 bạn sau: 6 + 1 + 7.",
@@ -1409,14 +1733,13 @@ export const PRACTICE_EXAMS = [
         "hint": "Nam nhiều hơn Hải: 20 - 12 = 8 viên. Nam cho Hải một nửa số bi nhiều hơn: 8 : 2 = ?",
         "explanation": "Nam nhiều hơn Hải số bi là: 20 - 12 = 8 (viên bi).\nNam phải cho Hải một nửa số chênh lệch: 8 : 2 = 4 (viên bi).\n(Khi đó cả hai bạn đều có 16 viên bi).",
         "diagram": {
-          "type": "candy_sharing",
-          "total": 14,
-          "each": 4,
-          "students": [
-            "Bạn An",
-            "Bạn Bình",
-            "Bạn Chi"
-          ]
+          "type": "equalize_items",
+          "icon": "🔮",
+          "label1": "Nam",
+          "count1": "20",
+          "label2": "Hải",
+          "count2": "12",
+          "unit": "viên bi"
         }
       },
       {
@@ -1431,8 +1754,19 @@ export const PRACTICE_EXAMS = [
         "explanation": "1 con chó có 4 chân.\nSố chân của các con gà là: 10 - 4 = 6 (chân).\nSố con gà là: 6 : 2 = 3 (con gà).",
         "diagram": {
           "type": "animals_legs",
-          "chickens": 3,
-          "dogs": 2
+          "groups": [
+            {
+              "icon": "🐶",
+              "count": 1,
+              "label": "1 con chó"
+            },
+            {
+              "icon": "🐔",
+              "count": 0,
+              "label": "? con gà"
+            }
+          ],
+          "summary": "Tổng cộng có: 10 cái chân"
         }
       },
       {
@@ -1452,7 +1786,21 @@ export const PRACTICE_EXAMS = [
         "hint": "An > Bình > Chi.",
         "explanation": "Thứ tự chiều cao: An > Bình > Chi. Bạn thấp nhất là Chi.",
         "diagram": {
-          "type": "animals_height"
+          "type": "logic_comparison",
+          "items": [
+            {
+              "icon": "👧",
+              "label": "An"
+            },
+            {
+              "icon": "👦",
+              "label": "Bình"
+            },
+            {
+              "icon": "👧",
+              "label": "Chi"
+            }
+          ]
         }
       },
       {
@@ -1467,8 +1815,10 @@ export const PRACTICE_EXAMS = [
         "explanation": "2 tuần có: 7 + 7 = 14 (ngày).\nThứ Tư của 2 tuần sau là ngày: 7 + 14 = 21.",
         "diagram": {
           "type": "calendar_day",
-          "weekday": "Thứ Ba",
-          "day": 8
+          "weekday": "Thứ Tư",
+          "day": 7,
+          "targetWeekday": "Thứ Tư",
+          "targetLabel": "2 tuần sau"
         }
       },
       {
@@ -1522,7 +1872,11 @@ export const PRACTICE_EXAMS = [
         "explanation": "3 bạn mỗi bạn 8 cái kẹo hết 24 cái.\nSố kẹo còn thừa là: 25 - 24 = 1 (cái kẹo).",
         "diagram": {
           "type": "candy_sharing",
-          "total": 14
+          "total": 25,
+          "groups": 3,
+          "itemIcon": "🍬",
+          "itemName": "cái kẹo",
+          "groupName": "bạn"
         }
       },
       {
@@ -1536,8 +1890,7 @@ export const PRACTICE_EXAMS = [
         "hint": "4 cạnh đáy trên, 4 cạnh đáy dưới và 4 cạnh đứng.",
         "explanation": "Hình lập phương có đúng 12 cạnh bằng nhau.",
         "diagram": {
-          "type": "cubes_stack",
-          "total": 10
+          "type": "single_cube"
         }
       }
     ]
@@ -1595,8 +1948,22 @@ export const PRACTICE_EXAMS = [
         "content": "Biết 🍎 + 🍎 = 20 và 🍎 + 🍌 = 16. Hỏi quả chuối 🍌 có giá trị bằng bao nhiêu?",
         "diagram": {
           "type": "fruit_equation",
-          "sumApples": 20,
-          "sumMixed": 11
+          "equations": [
+            {
+              "lhs": [
+                "🍎",
+                "🍎"
+              ],
+              "rhs": 20
+            },
+            {
+              "lhs": [
+                "🍎",
+                "🍌"
+              ],
+              "rhs": 16
+            }
+          ]
         },
         "correctAnswer": "6",
         "hint": "🍎 = 10 (vì 10 + 10 = 20). Chuối = 16 - 10.",
@@ -1614,8 +1981,30 @@ export const PRACTICE_EXAMS = [
         "explanation": "Bao gạo nặng: 5 + 5 + 5 + 5 = 20 (kg).",
         "diagram": {
           "type": "balance_scale",
-          "weight": 2,
-          "count": 3
+          "left": [
+            {
+              "icon": "🌾",
+              "label": "Bao gạo"
+            }
+          ],
+          "right": [
+            {
+              "icon": "⚖️",
+              "label": "5kg"
+            },
+            {
+              "icon": "⚖️",
+              "label": "5kg"
+            },
+            {
+              "icon": "⚖️",
+              "label": "5kg"
+            },
+            {
+              "icon": "⚖️",
+              "label": "5kg"
+            }
+          ]
         }
       },
       {
@@ -1651,9 +2040,11 @@ export const PRACTICE_EXAMS = [
         "explanation": "Số bạn đứng phía sau bạn Hoa là: 15 - 8 - 1 = 6 (bạn).",
         "diagram": {
           "type": "lineup",
-          "front": 4,
-          "name": "Lan",
-          "back": 5
+          "mode": "mystery",
+          "totalLabel": "Tổng cộng: 15 bạn",
+          "name": "Hoa",
+          "frontLabel": "8 bạn phía trước",
+          "backLabel": "? bạn phía sau"
         }
       },
       {
@@ -1668,7 +2059,8 @@ export const PRACTICE_EXAMS = [
         "explanation": "Cần cưa: 7 - 1 = 6 (lần cưa).",
         "diagram": {
           "type": "wood_cutting",
-          "parts": 7
+          "parts": 7,
+          "material": "bamboo"
         }
       },
       {
@@ -1689,8 +2081,19 @@ export const PRACTICE_EXAMS = [
         "explanation": "3 con gà có: 3 x 2 = 6 (chân).\n1 con thỏ có: 4 (chân).\nTổng số con: 3 + 1 = 4 (con).\nTổng số chân: 6 + 4 = 10 (chân). Đáp án đúng là 3 con gà, 1 con thỏ.",
         "diagram": {
           "type": "animals_legs",
-          "chickens": 3,
-          "dogs": 2
+          "groups": [
+            {
+              "icon": "🐔",
+              "count": 0,
+              "label": "? con gà"
+            },
+            {
+              "icon": "🐰",
+              "count": 0,
+              "label": "? con thỏ"
+            }
+          ],
+          "summary": "Tổng: 4 cái đầu • 10 cái chân"
         }
       },
       {
@@ -1710,7 +2113,21 @@ export const PRACTICE_EXAMS = [
         "hint": "Dũng > Huy > Sơn.",
         "explanation": "Thứ tự về đích: Dũng trước Huy, Huy trước Sơn. Vậy người về đích đầu tiên là Dũng.",
         "diagram": {
-          "type": "animals_height"
+          "type": "logic_comparison",
+          "items": [
+            {
+              "icon": "🏃",
+              "label": "Dũng"
+            },
+            {
+              "icon": "🏃",
+              "label": "Huy"
+            },
+            {
+              "icon": "🏃",
+              "label": "Sơn"
+            }
+          ]
         }
       },
       {
@@ -1725,8 +2142,10 @@ export const PRACTICE_EXAMS = [
         "explanation": "Ngày thứ Hai tiếp theo là ngày: 1 + 7 = 8.",
         "diagram": {
           "type": "calendar_day",
-          "weekday": "Thứ Ba",
-          "day": 8
+          "weekday": "Thứ Hai",
+          "day": 1,
+          "targetWeekday": "Thứ Hai",
+          "targetLabel": "Tuần tiếp theo"
         }
       },
       {
@@ -1780,13 +2199,11 @@ export const PRACTICE_EXAMS = [
         "explanation": "5 bạn mỗi bạn 4 quyển hết 20 quyển.\nSố quyển vở còn thừa là: 22 - 20 = 2 (quyển).",
         "diagram": {
           "type": "candy_sharing",
-          "total": 14,
-          "each": 4,
-          "students": [
-            "Bạn An",
-            "Bạn Bình",
-            "Bạn Chi"
-          ]
+          "total": 22,
+          "groups": 5,
+          "itemIcon": "📓",
+          "itemName": "quyển vở",
+          "groupName": "bạn"
         }
       },
       {
@@ -1806,8 +2223,8 @@ export const PRACTICE_EXAMS = [
         "hint": "Cần 2 khối mỗi cạnh: 2 x 2 x 2 = 8 khối.",
         "explanation": "Để xếp thành khối lập phương lớn hơn, mỗi cạnh cần 2 khối nhỏ. Số khối cần là: 2 x 2 x 2 = 8 khối lập phương nhỏ.",
         "diagram": {
-          "type": "cubes_stack",
-          "total": 10
+          "type": "single_cube",
+          "caption": "Từ các khối lập phương nhỏ ➔ Xếp thành 1 khối lập phương lớn hơn"
         }
       }
     ]
@@ -1838,7 +2255,8 @@ export const PRACTICE_EXAMS = [
             1,
             2,
             4,
-            7
+            7,
+            11
           ]
         }
       },
@@ -1869,8 +2287,23 @@ export const PRACTICE_EXAMS = [
         "explanation": "3 quả táo = 15 => 🍎 = 5 (vì 5 + 5 + 5 = 15).\nQuả chuối 🍌 = 9 - 5 = 4.",
         "diagram": {
           "type": "fruit_equation",
-          "sumApples": 12,
-          "sumMixed": 11
+          "equations": [
+            {
+              "lhs": [
+                "🍎",
+                "🍎",
+                "🍎"
+              ],
+              "rhs": 15
+            },
+            {
+              "lhs": [
+                "🍎",
+                "🍌"
+              ],
+              "rhs": 9
+            }
+          ]
         }
       },
       {
@@ -1885,8 +2318,44 @@ export const PRACTICE_EXAMS = [
         "explanation": "1 quả dưa gang nặng: 1 + 1 = 2 (kg).\n1 quả dưa hấu nặng: 2 + 2 = 4 (kg).",
         "diagram": {
           "type": "balance_scale",
-          "weight": 2,
-          "count": 3
+          "scales": [
+            {
+              "left": [
+                {
+                  "icon": "🍉",
+                  "label": "1 dưa hấu"
+                }
+              ],
+              "right": [
+                {
+                  "icon": "🍈",
+                  "label": "Dưa gang"
+                },
+                {
+                  "icon": "🍈",
+                  "label": "Dưa gang"
+                }
+              ]
+            },
+            {
+              "left": [
+                {
+                  "icon": "🍈",
+                  "label": "1 dưa gang"
+                }
+              ],
+              "right": [
+                {
+                  "icon": "🍊",
+                  "label": "Bưởi (1kg)"
+                },
+                {
+                  "icon": "🍊",
+                  "label": "Bưởi (1kg)"
+                }
+              ]
+            }
+          ]
         }
       },
       {
@@ -1901,7 +2370,7 @@ export const PRACTICE_EXAMS = [
         "explanation": "Thời gian sau 4 giờ nữa là: 2 + 4 = 6 (giờ tối).",
         "diagram": {
           "type": "clock_face",
-          "hour": 4
+          "hour": 2
         }
       },
       {
@@ -1916,9 +2385,11 @@ export const PRACTICE_EXAMS = [
         "explanation": "Phía sau bạn Trang có: 16 - 10 = 6 (bạn).\nVậy nếu đếm từ cuối hàng lên, bạn Trang đứng ở vị trí thứ: 6 + 1 = 7.",
         "diagram": {
           "type": "lineup",
-          "front": 4,
-          "name": "Lan",
-          "back": 5
+          "mode": "mystery",
+          "totalLabel": "Tổng cộng: 16 bạn",
+          "name": "Trang",
+          "frontLabel": "Đứng thứ 10 từ đầu",
+          "backLabel": "Thứ ? từ cuối lên"
         }
       },
       {
@@ -1932,9 +2403,13 @@ export const PRACTICE_EXAMS = [
         "hint": "Thùng 1 hơn thùng 2: 18 - 10 = 8 lít. Chuyển một nửa: 8 : 2 = 4 lít.",
         "explanation": "Thùng thứ nhất hơn thùng thứ hai: 18 - 10 = 8 (lít).\nCần chuyển số lít dầu là: 8 : 2 = 4 (lít).\n(Khi đó cả hai thùng đều có 14 lít).",
         "diagram": {
-          "type": "calendar_day",
-          "weekday": "Thứ Ba",
-          "day": 8
+          "type": "equalize_items",
+          "icon": "🛢️",
+          "label1": "Thùng thứ nhất",
+          "count1": "18",
+          "label2": "Thùng thứ hai",
+          "count2": "10",
+          "unit": "lít dầu"
         }
       },
       {
@@ -1949,8 +2424,18 @@ export const PRACTICE_EXAMS = [
         "explanation": "6 con gà có: 12 (chân).\n2 con mèo có: 8 (chân).\nTổng cộng có: 12 + 8 = 20 (chân).",
         "diagram": {
           "type": "animals_legs",
-          "chickens": 3,
-          "dogs": 2
+          "groups": [
+            {
+              "icon": "🐔",
+              "count": 6,
+              "label": "6 con gà"
+            },
+            {
+              "icon": "🐱",
+              "count": 2,
+              "label": "2 con mèo"
+            }
+          ]
         }
       },
       {
@@ -1970,7 +2455,21 @@ export const PRACTICE_EXAMS = [
         "hint": "Cường > An > Bình.",
         "explanation": "Thứ tự số kẹo: Cường nhiều hơn An, An nhiều hơn Bình. Vậy bạn có nhiều kẹo nhất là Cường.",
         "diagram": {
-          "type": "animals_height"
+          "type": "logic_comparison",
+          "items": [
+            {
+              "icon": "🍬",
+              "label": "Bạn An"
+            },
+            {
+              "icon": "🍬",
+              "label": "Bạn Bình"
+            },
+            {
+              "icon": "🍬",
+              "label": "Bạn Cường"
+            }
+          ]
         }
       },
       {
@@ -1985,8 +2484,11 @@ export const PRACTICE_EXAMS = [
         "explanation": "Chủ Nhật tuần trước là ngày: 14 - 7 = 7.",
         "diagram": {
           "type": "calendar_day",
-          "weekday": "Thứ Ba",
-          "day": 8
+          "weekday": "Chủ Nhật",
+          "day": 14,
+          "targetWeekday": "Chủ Nhật",
+          "targetLabel": "Tuần trước",
+          "direction": "prev"
         }
       },
       {
@@ -2040,13 +2542,11 @@ export const PRACTICE_EXAMS = [
         "explanation": "4 túi mỗi túi 6 quả bóng hết: 6 + 6 + 6 + 6 = 24 (quả).\nCòn thừa lại: 26 - 24 = 2 (quả bóng).",
         "diagram": {
           "type": "candy_sharing",
-          "total": 14,
-          "each": 4,
-          "students": [
-            "Bạn An",
-            "Bạn Bình",
-            "Bạn Chi"
-          ]
+          "total": 26,
+          "groups": 4,
+          "itemIcon": "⚽",
+          "itemName": "quả bóng",
+          "groupName": "túi"
         }
       },
       {
@@ -2057,8 +2557,8 @@ export const PRACTICE_EXAMS = [
         "type": "fill_blank",
         "content": "Một hình chữ nhật dài được chia thành 5 ô vuông nhỏ nằm ngang. Hỏi có tất cả bao nhiêu hình chữ nhật?",
         "diagram": {
-          "type": "cubes_stack",
-          "total": 10
+          "type": "split_rect",
+          "count": 5
         },
         "correctAnswer": "15",
         "hint": "5 + 4 + 3 + 2 + 1 = 15 hình.",
@@ -2123,8 +2623,29 @@ export const PRACTICE_EXAMS = [
         "explanation": "🍎 = 5 (vì 5 + 5 = 10).\n🍌 = 9 - 5 = 4.\n🍊 = 7 - 4 = 3.",
         "diagram": {
           "type": "fruit_equation",
-          "sumApples": 10,
-          "sumMixed": 11
+          "equations": [
+            {
+              "lhs": [
+                "🍎",
+                "🍎"
+              ],
+              "rhs": 10
+            },
+            {
+              "lhs": [
+                "🍎",
+                "🍌"
+              ],
+              "rhs": 9
+            },
+            {
+              "lhs": [
+                "🍌",
+                "🍊"
+              ],
+              "rhs": 7
+            }
+          ]
         }
       },
       {
@@ -2139,8 +2660,30 @@ export const PRACTICE_EXAMS = [
         "explanation": "Tổng đĩa bên phải là: 2 + 2 + 2 = 6 (kg).\nQuả dưa hấu nặng là: 6 - 1 = 5 (kg).",
         "diagram": {
           "type": "balance_scale",
-          "weight": 2,
-          "count": 3
+          "left": [
+            {
+              "icon": "🍉",
+              "label": "Dưa hấu"
+            },
+            {
+              "icon": "🍎",
+              "label": "1kg táo"
+            }
+          ],
+          "right": [
+            {
+              "icon": "⚖️",
+              "label": "2kg"
+            },
+            {
+              "icon": "⚖️",
+              "label": "2kg"
+            },
+            {
+              "icon": "⚖️",
+              "label": "2kg"
+            }
+          ]
         }
       },
       {
@@ -2155,7 +2698,10 @@ export const PRACTICE_EXAMS = [
         "explanation": "2 giờ chiều tương ứng với 14 giờ.\nThời gian từ 9 giờ sáng đến 2 giờ chiều là: 14 - 9 = 5 (giờ).",
         "diagram": {
           "type": "clock_face",
-          "hour": 2
+          "hour": 9,
+          "toHour": 2,
+          "fromLabel": "9 giờ sáng",
+          "toLabel": "2 giờ chiều"
         }
       },
       {
@@ -2169,10 +2715,7 @@ export const PRACTICE_EXAMS = [
         "hint": "Xếp 3 con vịt nối đuôi nhau thành một hàng dọc!",
         "explanation": "Chỉ cần đúng 3 con vịt bơi nối đuôi nhau:\n- Con thứ nhất đi trước 2 con sau.\n- Con thứ hai đi giữa con đầu và con cuối.\n- Con thứ ba đi sau 2 con trước.\nVậy đàn vịt có ít nhất 3 con.",
         "diagram": {
-          "type": "lineup",
-          "front": 4,
-          "name": "Lan",
-          "back": 5
+          "type": "ducks_pond"
         }
       },
       {
@@ -2186,8 +2729,8 @@ export const PRACTICE_EXAMS = [
         "hint": "Số khoảng cách = Số cây - 1 = 7 - 1 = 6.",
         "explanation": "Số khoảng cách giữa các cây là: 7 - 1 = 6 (khoảng cách).",
         "diagram": {
-          "type": "wood_cutting",
-          "parts": 5
+          "type": "trees_road",
+          "trees": 7
         }
       },
       {
@@ -2202,8 +2745,18 @@ export const PRACTICE_EXAMS = [
         "explanation": "5 con thỏ có: 20 chân.\n5 con gà có: 10 chân.\nTổng cộng có: 20 + 10 = 30 (chân).",
         "diagram": {
           "type": "animals_legs",
-          "chickens": 3,
-          "dogs": 2
+          "groups": [
+            {
+              "icon": "🐰",
+              "count": 5,
+              "label": "5 con thỏ"
+            },
+            {
+              "icon": "🐔",
+              "count": 5,
+              "label": "5 con gà"
+            }
+          ]
         }
       },
       {
@@ -2223,7 +2776,25 @@ export const PRACTICE_EXAMS = [
         "hint": "An > Bình > Cường > Dũng.",
         "explanation": "Thứ tự tuổi giảm dần: An > Bình > Cường > Dũng. Bạn nhỏ tuổi nhất là Dũng.",
         "diagram": {
-          "type": "animals_height"
+          "type": "logic_comparison",
+          "items": [
+            {
+              "icon": "👦",
+              "label": "An"
+            },
+            {
+              "icon": "👦",
+              "label": "Bình"
+            },
+            {
+              "icon": "👦",
+              "label": "Cường"
+            },
+            {
+              "icon": "👦",
+              "label": "Dũng"
+            }
+          ]
         }
       },
       {
@@ -2244,8 +2815,11 @@ export const PRACTICE_EXAMS = [
         "explanation": "Một tuần có 7 ngày. Ngày 1 là thứ Tư thì ngày 1 + 7 = 8 cũng là thứ Tư.",
         "diagram": {
           "type": "calendar_day",
-          "weekday": "Thứ Ba",
-          "day": 8
+          "weekday": "Thứ Tư",
+          "day": 1,
+          "targetWeekday": "?",
+          "targetDay": 8,
+          "targetLabel": "Cùng tháng (30 ngày)"
         }
       },
       {
@@ -2305,13 +2879,11 @@ export const PRACTICE_EXAMS = [
         "explanation": "4 giỏ mỗi giỏ đựng 7 quả hết 28 quả.\nCòn thừa lại: 31 - 28 = 3 (quả cam).",
         "diagram": {
           "type": "candy_sharing",
-          "total": 14,
-          "each": 4,
-          "students": [
-            "Bạn An",
-            "Bạn Bình",
-            "Bạn Chi"
-          ]
+          "total": 31,
+          "groups": 4,
+          "itemIcon": "🍊",
+          "itemName": "quả cam",
+          "groupName": "giỏ"
         }
       },
       {
@@ -2325,8 +2897,8 @@ export const PRACTICE_EXAMS = [
         "hint": "Hình lập phương có 6 mặt.",
         "explanation": "Hình lập phương có đúng 6 mặt nên đã sơn tất cả 6 mặt.",
         "diagram": {
-          "type": "cubes_stack",
-          "total": 10
+          "type": "single_cube",
+          "color": "blue"
         }
       }
     ]
@@ -2357,7 +2929,8 @@ export const PRACTICE_EXAMS = [
             3,
             5,
             9,
-            15
+            15,
+            23
           ]
         }
       },
@@ -2387,8 +2960,29 @@ export const PRACTICE_EXAMS = [
         "explanation": "🍎 = 6 (vì 6 + 6 = 12).\nChuối 🍌 = 10 - 6 = 4.\nCam 🍊 = 8 - 4 = 4.",
         "diagram": {
           "type": "fruit_equation",
-          "sumApples": 12,
-          "sumMixed": 11
+          "equations": [
+            {
+              "lhs": [
+                "🍎",
+                "🍎"
+              ],
+              "rhs": 12
+            },
+            {
+              "lhs": [
+                "🍎",
+                "🍌"
+              ],
+              "rhs": 10
+            },
+            {
+              "lhs": [
+                "🍌",
+                "🍊"
+              ],
+              "rhs": 8
+            }
+          ]
         }
       },
       {
@@ -2403,8 +2997,48 @@ export const PRACTICE_EXAMS = [
         "explanation": "1 quả dưa hấu = 2 quả dứa = 3 quả cam + 3 quả cam = 6 quả cam.",
         "diagram": {
           "type": "balance_scale",
-          "weight": 2,
-          "count": 3
+          "scales": [
+            {
+              "left": [
+                {
+                  "icon": "🍉",
+                  "label": "1 dưa hấu"
+                }
+              ],
+              "right": [
+                {
+                  "icon": "🍍",
+                  "label": "Dứa"
+                },
+                {
+                  "icon": "🍍",
+                  "label": "Dứa"
+                }
+              ]
+            },
+            {
+              "left": [
+                {
+                  "icon": "🍍",
+                  "label": "1 quả dứa"
+                }
+              ],
+              "right": [
+                {
+                  "icon": "🍊",
+                  "label": "Cam"
+                },
+                {
+                  "icon": "🍊",
+                  "label": "Cam"
+                },
+                {
+                  "icon": "🍊",
+                  "label": "Cam"
+                }
+              ]
+            }
+          ]
         }
       },
       {
@@ -2419,7 +3053,9 @@ export const PRACTICE_EXAMS = [
         "explanation": "Tổng số tiếng chuông đánh là: 1 + 2 + 3 + 4 = 10 (tiếng chuông).",
         "diagram": {
           "type": "clock_face",
-          "hour": 4
+          "mode": "range",
+          "fromHour": 1,
+          "toHour": 4
         }
       },
       {
@@ -2434,9 +3070,10 @@ export const PRACTICE_EXAMS = [
         "explanation": "Số bạn trong hàng là: 7 + 8 - 1 = 14 (bạn).",
         "diagram": {
           "type": "lineup",
-          "front": 4,
-          "name": "Lan",
-          "back": 5
+          "mode": "mystery",
+          "name": "Hùng",
+          "frontLabel": "Thứ 7 từ trên xuống",
+          "backLabel": "Thứ 8 từ dưới lên"
         }
       },
       {
@@ -2450,8 +3087,9 @@ export const PRACTICE_EXAMS = [
         "hint": "Số khoảng cách = 30 : 5 = 6 khoảng. Trồng cả hai đầu đường nên số cây = 6 + 1 = 7 cây.",
         "explanation": "Số khoảng cách là: 30 : 5 = 6 (khoảng cách).\nVì trồng cây ở cả hai đầu đường nên số cây là: 6 + 1 = 7 (cây).",
         "diagram": {
-          "type": "wood_cutting",
-          "parts": 5
+          "type": "trees_road",
+          "length": 30,
+          "interval": 5
         }
       },
       {
@@ -2472,8 +3110,19 @@ export const PRACTICE_EXAMS = [
         "explanation": "2 con thỏ có: 2 x 4 = 8 (chân).\n3 con gà có: 3 x 2 = 6 (chân).\nTổng số con: 2 + 3 = 5 (con).\nTổng số chân: 8 + 6 = 14 (chân). Vậy có 2 con thỏ.",
         "diagram": {
           "type": "animals_legs",
-          "chickens": 3,
-          "dogs": 2
+          "groups": [
+            {
+              "icon": "🐔",
+              "count": 0,
+              "label": "? con gà"
+            },
+            {
+              "icon": "🐰",
+              "count": 0,
+              "label": "? con thỏ"
+            }
+          ],
+          "summary": "Tổng: 5 cái đầu • 14 cái chân"
         }
       },
       {
@@ -2493,7 +3142,21 @@ export const PRACTICE_EXAMS = [
         "hint": "Vàng > Đỏ > Xanh.",
         "explanation": "Thứ tự cân nặng: Vàng nặng hơn Đỏ, Đỏ nặng hơn Xanh. Vậy quả bóng nhẹ nhất là quả bóng Xanh.",
         "diagram": {
-          "type": "animals_height"
+          "type": "logic_comparison",
+          "items": [
+            {
+              "icon": "🔴",
+              "label": "Bóng Đỏ"
+            },
+            {
+              "icon": "🔵",
+              "label": "Bóng Xanh"
+            },
+            {
+              "icon": "🟡",
+              "label": "Bóng Vàng"
+            }
+          ]
         }
       },
       {
@@ -2509,7 +3172,9 @@ export const PRACTICE_EXAMS = [
         "diagram": {
           "type": "calendar_day",
           "weekday": "Thứ Ba",
-          "day": 8
+          "day": 15,
+          "targetWeekday": "Thứ Ba",
+          "targetLabel": "Cuối tháng (≤ 31)"
         }
       },
       {
@@ -2562,14 +3227,13 @@ export const PRACTICE_EXAMS = [
         "hint": "Mai nhiều hơn Lan: 24 - 16 = 8 cái. Cho một nửa: 8 : 2 = 4 cái.",
         "explanation": "Mai nhiều hơn Lan số kẹo là: 24 - 16 = 8 (cái kẹo).\nMai cần cho Lan số kẹo là: 8 : 2 = 4 (cái kẹo).\n(Khi đó mỗi bạn đều có 20 cái kẹo).",
         "diagram": {
-          "type": "candy_sharing",
-          "total": 14,
-          "each": 4,
-          "students": [
-            "Bạn An",
-            "Bạn Bình",
-            "Bạn Chi"
-          ]
+          "type": "equalize_items",
+          "icon": "🍬",
+          "label1": "Mai",
+          "count1": "24",
+          "label2": "Lan",
+          "count2": "16",
+          "unit": "cái kẹo"
         }
       },
       {
@@ -2580,8 +3244,7 @@ export const PRACTICE_EXAMS = [
         "type": "fill_blank",
         "content": "Một hình vuông có 2 đường chéo cắt nhau tại tâm. Trong hình vẽ có tất cả bao nhiêu hình tam giác?",
         "diagram": {
-          "type": "cubes_stack",
-          "total": 10
+          "type": "square_diagonals"
         },
         "correctAnswer": "8",
         "hint": "4 tam giác nhỏ và 4 tam giác lớn ghép đôi = 8 hình tam giác.",

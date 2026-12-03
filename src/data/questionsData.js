@@ -2,12 +2,12 @@
 // Real contest questions extracted from Violympic Vòng 1 to Vòng 18 PDF & National Standards
 
 export const ROUNDS_METADATA = [
-  { id: 'vong-1', name: 'Vòng 1: Khởi động Đấu trường', description: 'Bảng số tăng dần, cộng trừ không nhớ và có nhớ, toán có lời văn cơ bản', questionsCount: 25 },
+  { id: 'vong-1', name: 'Vòng 1: Khởi động Đấu trường', description: 'Cộng trừ không nhớ và có nhớ, điền số vào chỗ trống, toán có lời văn cơ bản', questionsCount: 24 },
   { id: 'vong-2', name: 'Vòng 2: Cặp đôi hoàn hảo', description: 'Chọn cặp bằng nhau, đặt tính hàng dọc, đổi đơn vị đo lường', questionsCount: 20 },
   { id: 'vong-3', name: 'Vòng 3: Khám phá dãy số', description: 'Tìm x, so sánh biểu thức, đếm số tự nhiên, đặt tính cộng trừ', questionsCount: 20 },
-  { id: 'vong-4', name: 'Vòng 4: Vượt chướng ngại vật', description: 'Bảng phép tính tăng dần, tìm thành phần phép tính, toán nhãn vở và bao gạo', questionsCount: 20 },
+  { id: 'vong-4', name: 'Vòng 4: Vượt chướng ngại vật', description: 'Tìm thành phần phép tính, so sánh biểu thức, toán nhãn vở và bao gạo', questionsCount: 19 },
   { id: 'vong-5', name: 'Vòng 5: Cóc vàng tài ba', description: 'Tìm số lớn nhất/nhỏ nhất theo điều kiện tổng/hiệu, đếm hình chữ nhật', questionsCount: 20 },
-  { id: 'vong-6', name: 'Vòng 6: Đỉnh núi trí tuệ', description: 'Bảng số tăng dần, cân nặng và chiều cao, hình tứ giác', questionsCount: 20 },
+  { id: 'vong-6', name: 'Vòng 6: Đỉnh núi trí tuệ', description: 'Đường gấp khúc, chu vi tam giác, cân nặng và chiều cao, hình tứ giác', questionsCount: 20 },
   { id: 'vong-7', name: 'Vòng 7: Tinh anh tranh tài', description: 'Trắc nghiệm 4 đáp án, phép tính biểu thức nhiều bước, đặt tính ô trống', questionsCount: 20 },
   { id: 'vong-8', name: 'Vòng 8: Khỉ con thông thái', description: 'Nối các ô có giá trị bằng nhau, các bài toán chữ số nâng cao', questionsCount: 20 },
   { id: 'vong-10', name: 'Vòng 10: Đi tìm kho báu', description: 'Phép tính phạm vi 100, bài toán ngày trong tuần, bài toán tuổi tác', questionsCount: 20 },
@@ -24,45 +24,17 @@ export const TOPICS = [
   { id: 'counting_numbers', name: 'Đếm số tự nhiên theo điều kiện', icon: '🧮', color: 'bg-pink-100 text-pink-800' },
   { id: 'measurement_time', name: 'Đại lượng (dm, cm, kg, l) & Thời gian', icon: '📏', color: 'bg-cyan-100 text-cyan-800' },
   { id: 'geometry', name: 'Hình học & Đếm hình', icon: '📐', color: 'bg-orange-100 text-orange-800' },
-  { id: 'patterns_sequences', name: 'Quy luật dãy số & Logic', icon: '💡', color: 'bg-indigo-100 text-indigo-800' }
+  { id: 'patterns_sequences', name: 'Quy luật dãy số & Logic', icon: '💡', color: 'bg-indigo-100 text-indigo-800' },
+  { id: 'numberline_dragdrop', name: 'Tia số, Khối lập phương & Kéo thả', icon: '🧲', color: 'bg-teal-100 text-teal-800' },
+  { id: 'cubes_visual', name: 'Khối 3D ẩn & Gấp hình khai triển', icon: '🧊', color: 'bg-violet-100 text-violet-800' },
+  { id: 'shopping_summary', name: 'Mua sắm bảng giá & Tóm tắt đề', icon: '🛒', color: 'bg-rose-100 text-rose-800' },
+  { id: 'multi_select_logic', name: 'Chọn nhiều đáp án & Tư duy nâng cao', icon: '☑️', color: 'bg-lime-100 text-lime-800' }
 ]
 
 export const QUESTIONS_BANK = [
   // ==========================================
   // VÒNG 1 (Trang 1 PDF)
   // ==========================================
-  {
-    id: 'v1_b1',
-    round: 'vong-1',
-    section: 'Bài 1: Điền số vào bảng theo thứ tự tăng dần',
-    topic: 'addition_subtraction',
-    difficulty: 'medium',
-    type: 'matrix_order',
-    content: 'Hãy quan sát bảng các số sau và điền số thứ tự từ 1 đến 20 vào các ô tròn để sắp xếp các số theo thứ tự TĂNG DẦN (từ bé đến lớn):',
-    items: [
-      { id: 1, text: '98', value: 98 },
-      { id: 2, text: '95', value: 95 },
-      { id: 3, text: '41', value: 41 },
-      { id: 4, text: '33', value: 33 },
-      { id: 5, text: '70', value: 70 },
-      { id: 6, text: '55', value: 55 },
-      { id: 7, text: '79', value: 79 },
-      { id: 8, text: '87', value: 87 },
-      { id: 9, text: '50', value: 50 },
-      { id: 10, text: '51', value: 51 },
-      { id: 11, text: '75', value: 75 },
-      { id: 12, text: '80', value: 80 },
-      { id: 13, text: '89', value: 89 },
-      { id: 14, text: '81', value: 81 },
-      { id: 15, text: '96', value: 96 },
-      { id: 16, text: '7', value: 7 },
-      { id: 17, text: '27', value: 27 },
-      { id: 18, text: '94', value: 94 },
-      { id: 19, text: '83', value: 83 }
-    ],
-    hint: 'Tìm số nhỏ nhất trước (ví dụ số có 1 chữ số là 7, rồi đến 27, 33...) rồi đánh số thứ tự từ 1, 2, 3...',
-    explanation: 'Sắp xếp các số theo thứ tự từ bé đến lớn:\n7 (thứ 1) < 27 (thứ 2) < 33 (thứ 3) < 41 (thứ 4) < 50 (thứ 5) < 51 (thứ 6) < 55 (thứ 7) < 70 (thứ 8) < 75 (thứ 9) < 79 (thứ 10) < 80 (thứ 11) < 81 (thứ 12) < 83 (thứ 13) < 87 (thứ 14) < 89 (thứ 15) < 94 (thứ 16) < 95 (thứ 17) < 96 (thứ 18) < 98 (thứ 19).'
-  },
   {
     id: 'v1_b2_1',
     round: 'vong-1',
@@ -590,35 +562,6 @@ export const QUESTIONS_BANK = [
   // ==========================================
   // VÒNG 4 (Trang 4 - 6 PDF)
   // ==========================================
-  {
-    id: 'v4_b1',
-    round: 'vong-4',
-    section: 'Bài 1: Sắp xếp bảng biểu thức tăng dần',
-    topic: 'addition_subtraction',
-    difficulty: 'medium',
-    type: 'matrix_order',
-    content: 'Hãy điền số thứ tự từ 1 đến 16 để sắp xếp các ô sau theo thứ tự TĂNG DẦN:',
-    items: [
-      { id: 1, text: '38', value: 38 },
-      { id: 2, text: '76 - 32', value: 44 },
-      { id: 3, text: '62 + 36', value: 98 },
-      { id: 4, text: '29 + 13', value: 42 },
-      { id: 5, text: '37 + 28', value: 65 },
-      { id: 6, text: '47 + 23', value: 70 },
-      { id: 7, text: '28', value: 28 },
-      { id: 8, text: '45 + 52', value: 97 },
-      { id: 9, text: '49 - 31', value: 18 },
-      { id: 10, text: '29', value: 29 },
-      { id: 11, text: '68', value: 68 },
-      { id: 12, text: '86', value: 86 },
-      { id: 13, text: '57 + 15', value: 72 },
-      { id: 14, text: '37 + 15', value: 52 },
-      { id: 15, text: '35', value: 35 },
-      { id: 16, text: '24', value: 24 }
-    ],
-    hint: 'Tính giá trị của mỗi phép tính trước (ví dụ 49 - 31 = 18; 29 + 13 = 42...), sau đó sắp xếp các kết quả từ bé đến lớn.',
-    explanation: 'Giá trị các ô theo thứ tự từ bé đến lớn:\n18 (49 - 31) < 24 < 28 < 29 < 35 < 38 < 42 (29 + 13) < 44 (76 - 32) < 52 (37 + 15) < 65 (37 + 28) < 68 < 70 (47 + 23) < 72 (57 + 15) < 86 < 97 (45 + 52) < 98 (62 + 36).'
-  },
   {
     id: 'v4_b2_1',
     round: 'vong-4',

@@ -192,3 +192,63 @@ export function gradeVerticalMath(userAnswers = {}, missingBoxes = []) {
     details
   }
 }
+
+/**
+ * Grades a drag-and-drop / tap-to-slot question (Base-10 blocks or ordering slots).
+ * slots: array of { id, targetVal, label }
+ * userAnswers: object { [slotId]: selectedValue }
+ */
+export function gradeDragDropSlots(userAnswers = {}, slots = []) {
+  if (!slots || slots.length === 0) {
+    return { isFullyCorrect: false, score: 0, correctCount: 0, totalCount: 0, details: [] }
+  }
+
+  let correctCount = 0
+  const details = slots.map(slot => {
+    const userVal = String(userAnswers?.[slot.id] ?? '').trim()
+    const expectedVal = String(slot.targetVal ?? '').trim()
+    const isCorrect = userVal !== '' && userVal === expectedVal
+    if (isCorrect) correctCount++
+
+    return {
+      id: slot.id,
+      userVal,
+      expectedVal,
+      isCorrect
+    }
+  })
+
+  return {
+    isFullyCorrect: correctCount === slots.length,
+    score: Math.round((correctCount / slots.length) * 10),
+    correctCount,
+    totalCount: slots.length,
+    details
+  }
+}
+
+/**
+ * Grades a multi-select multiple choice question.
+ * userSelected: array of selected option values
+ * correctValues: array of expected option values
+ */
+export function gradeMultiSelect(userSelected = [], correctValues = []) {
+  const userArr = Array.isArray(userSelected) ? userSelected.map(String) : []
+  if (userArr.length === 0) {
+    return { isCorrect: false, isEmpty: true, score: 0 }
+  }
+
+  const userSet = new Set(userArr)
+  const expectedSet = new Set((correctValues || []).map(String))
+
+  const isExactMatch =
+    expectedSet.size > 0 &&
+    userSet.size === expectedSet.size &&
+    [...expectedSet].every(val => userSet.has(val))
+
+  return {
+    isCorrect: isExactMatch,
+    isEmpty: false,
+    score: isExactMatch ? 10 : 0
+  }
+}

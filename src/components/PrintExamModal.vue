@@ -165,15 +165,15 @@
             </div>
 
             <!-- 4. Multiple Choice Options -->
-            <div v-else-if="q.type === 'multiple_choice'" class="my-2 grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
+            <div v-else-if="q.type === 'multiple_choice' || q.type === 'multi_select'" class="my-2 grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
               <div 
                 v-for="(opt, optIdx) in q.options" 
                 :key="optIdx"
                 class="flex items-center gap-2 p-2 border border-slate-400 rounded-lg"
               >
-                <div class="w-4 h-4 rounded-full border-2 border-slate-700"></div>
+                <div class="w-4 h-4 border-2 border-slate-700" :class="q.type === 'multi_select' ? 'rounded-xs' : 'rounded-full'"></div>
                 <span class="font-bold">{{ String.fromCharCode(65 + optIdx) }}.</span>
-                <span>{{ opt }}</span>
+                <span>{{ typeof opt === 'object' ? (opt.label || opt.text) : opt }}</span>
               </div>
             </div>
 

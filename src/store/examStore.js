@@ -2,7 +2,7 @@ import { reactive, watch } from 'vue'
 import { QUESTIONS_BANK, ROUNDS_METADATA } from '../data/questionsData'
 import { PRACTICE_EXAMS } from '../data/practiceExamsData'
 import { generateExamByConfig } from '../utils/questionGenerator'
-import { evaluateAnswer, gradeMatrixOrder, gradeVerticalMath } from '../utils/mathEvaluator'
+import { evaluateAnswer, gradeMatrixOrder, gradeVerticalMath, gradeDragDropSlots, gradeMultiSelect } from '../utils/mathEvaluator'
 import { soundManager } from '../utils/soundEffects'
 import { triggerConfetti } from '../utils/confetti'
 
@@ -12,6 +12,33 @@ const STORAGE_KEYS = {
   WRONG_QUESTIONS: 'violympic_wrong_questions',
   STUDENT_NAME: 'violympic_student_name',
   STUDENT_AVATAR: 'violympic_student_avatar'
+}
+
+// Lookup map of latest question definitions so stale localStorage snapshots auto-refresh
+const CANONICAL_QUESTIONS = new Map()
+QUESTIONS_BANK.forEach(q => CANONICAL_QUESTIONS.set(q.id, q))
+PRACTICE_EXAMS.forEach(exam => {
+  exam.questions.forEach(q => CANONICAL_QUESTIONS.set(q.id, q))
+})
+
+function syncQuestionWithLatest(q) {
+  if (!q || !q.id) return q
+  let canonical = CANONICAL_QUESTIONS.get(q.id)
+  if (!canonical && String(q.id).startsWith('bank_')) {
+    const match = String(q.id).match(/^bank_(.+)_\d+_\d+$/)
+    if (match) canonical = CANONICAL_QUESTIONS.get(match[1])
+  }
+  if (!canonical) return q
+
+  const synced = {
+    ...q,
+    ...canonical,
+    id: q.id
+  }
+  if (!Object.prototype.hasOwnProperty.call(canonical, 'diagram')) {
+    delete synced.diagram
+  }
+  return synced
 }
 
 export const examStore = reactive({
@@ -42,34 +69,69 @@ export const examStore = reactive({
     const savedAvatar = localStorage.getItem(STORAGE_KEYS.STUDENT_AVATAR)
     if (savedAvatar) this.studentAvatar = savedAvatar
 
-    // Load History
+    // Load History (and sync any outdated diagrams/texts)
     try {
       const savedHist = localStorage.getItem(STORAGE_KEYS.HISTORY)
-      if (savedHist) this.history = JSON.parse(savedHist)
+      if (savedHist) {
+        const parsedHist = JSON.parse(savedHist)
+        this.history = Array.isArray(parsedHist)
+          ? parsedHist.map(h => ({
+              ...h,
+              gradedQuestions: Array.isArray(h.gradedQuestions)
+                ? h.gradedQuestions.map(gq => ({
+                    ...syncQuestionWithLatest(gq),
+                    index: gq.index,
+                    userAnswer: gq.userAnswer,
+                    evaluation: gq.evaluation
+                  }))
+                : []
+            }))
+          : []
+      }
     } catch {
       this.history = []
     }
 
-    // Load Wrong Questions Bank
+    // Load Wrong Questions Bank (synced with latest diagrams)
     try {
       const savedWrong = localStorage.getItem(STORAGE_KEYS.WRONG_QUESTIONS)
-      if (savedWrong) this.wrongQuestionsBank = JSON.parse(savedWrong)
+      if (savedWrong) {
+        const parsedWrong = JSON.parse(savedWrong) || {}
+        const syncedWrong = {}
+        Object.keys(parsedWrong).forEach(k => {
+          if (parsedWrong[k]?.type !== 'matrix_order') {
+            syncedWrong[k] = syncQuestionWithLatest(parsedWrong[k])
+          }
+        })
+        this.wrongQuestionsBank = syncedWrong
+        localStorage.setItem(STORAGE_KEYS.WRONG_QUESTIONS, JSON.stringify(syncedWrong))
+      }
     } catch {
       this.wrongQuestionsBank = {}
     }
 
-    // Restore active exam if in progress
+    // Restore active exam if in progress (synced with latest diagrams & without matrix_order)
     try {
       const savedActive = localStorage.getItem(STORAGE_KEYS.ACTIVE_EXAM)
       if (savedActive) {
         const parsed = JSON.parse(savedActive)
         if (parsed && parsed.exam && parsed.status === 'in_progress') {
-          this.exam = parsed.exam
-          this.userAnswers = parsed.userAnswers || {}
-          this.timeElapsed = parsed.timeElapsed || 0
-          this.timeLimit = parsed.timeLimit || 1200
-          this.currentView = 'exam'
-          this.startTimer()
+          if (Array.isArray(parsed.exam.questions)) {
+            parsed.exam.questions = parsed.exam.questions
+              .filter(q => q?.type !== 'matrix_order')
+              .map(syncQuestionWithLatest)
+          }
+          if (parsed.exam.questions && parsed.exam.questions.length > 0) {
+            this.exam = parsed.exam
+            this.userAnswers = parsed.userAnswers || {}
+            this.timeElapsed = parsed.timeElapsed || 0
+            this.timeLimit = parsed.timeLimit || 1200
+            this.currentView = 'exam'
+            this.saveActiveExam()
+            this.startTimer()
+          } else {
+            localStorage.removeItem(STORAGE_KEYS.ACTIVE_EXAM)
+          }
         }
       }
     } catch {
@@ -260,6 +322,20 @@ export const examStore = reactive({
           isCorrect: isAll,
           score: isAll ? 10 : Math.round((matched / totalPairs) * 10)
         }
+      } else if (q.type === 'drag_drop_slots') {
+        const dndRes = gradeDragDropSlots(userAns || {}, q.slots || [])
+        evaluation = {
+          isCorrect: dndRes.isFullyCorrect,
+          score: dndRes.score,
+          dndDetails: dndRes.details
+        }
+      } else if (q.type === 'multi_select') {
+        const multiRes = gradeMultiSelect(userAns || [], q.correctAnswer || [])
+        evaluation = {
+          isCorrect: multiRes.isCorrect,
+          isEmpty: multiRes.isEmpty,
+          score: multiRes.score
+        }
       } else {
         // fill_blank or multiple_choice or sequence
         const res = evaluateAnswer(userAns, q.correctAnswer, q)
@@ -270,7 +346,12 @@ export const examStore = reactive({
         }
       }
 
-      const isAttempted = userAns !== undefined && userAns !== null && userAns !== ''
+      const isAttempted =
+        userAns !== undefined &&
+        userAns !== null &&
+        userAns !== '' &&
+        !(Array.isArray(userAns) && userAns.length === 0) &&
+        !(typeof userAns === 'object' && !Array.isArray(userAns) && Object.keys(userAns).length === 0)
       if (!isAttempted) {
         unattemptedCount++
       } else if (evaluation.isCorrect) {

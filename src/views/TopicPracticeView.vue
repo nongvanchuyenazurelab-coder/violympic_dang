@@ -13,6 +13,40 @@
       </p>
     </div>
 
+    <!-- Quick Arena 12 Interactive Types Banner -->
+    <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-4 border-2 border-blue-300/40">
+      <div class="flex items-center gap-4">
+        <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-xs flex items-center justify-center text-3xl shrink-0">
+          ⚡
+        </div>
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-yellow-300 text-yellow-950 rounded-full text-[11px] font-black mb-1">
+            MỚI CẬP NHẬT • 12 DẠNG ĐẤU TRƯỜNG TRỰC TUYẾN
+          </div>
+          <h2 class="text-lg sm:text-xl font-black leading-snug">
+            Luyện Tập Đủ 12 Dạng Toán Hình Ảnh, Kéo Thả & Tư Duy 3D
+          </h2>
+          <p class="text-xs sm:text-sm text-blue-100 font-bold mt-0.5">
+            Gồm: Khối lập phương kéo thả, Tia số bước nhảy, Chọn nhiều đáp án, Bảng điểm, Đếm khối 3D ẩn, Gấp hình khai triển, Bảng giá mua sắm...
+          </p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2.5 shrink-0 w-full md:w-auto justify-end">
+        <button
+          @click="startArena12(12, 0)"
+          class="px-4 py-2.5 rounded-2xl bg-white/20 hover:bg-white/30 border border-white/40 text-white font-black text-xs sm:text-sm transition-all cursor-pointer active:scale-95"
+        >
+          Luyện 12 câu (Không giới hạn)
+        </button>
+        <button
+          @click="startArena12(24, 900)"
+          class="px-5 py-2.5 rounded-2xl bg-yellow-300 hover:bg-yellow-200 text-indigo-950 font-black text-xs sm:text-sm shadow-md transition-all cursor-pointer active:scale-95"
+        >
+          🚀 Thi Thử 24 Câu (15 phút)
+        </button>
+      </div>
+    </div>
+
     <!-- Topics Grid -->
     <div>
       <h3 class="text-lg font-black text-slate-800 mb-3 flex items-center gap-2">
@@ -140,6 +174,15 @@ const selectedTopic = ref(null)
 const questionCount = ref(15)
 const difficulty = ref('medium')
 const timeLimit = ref(1200)
+
+function startArena12(count, timeSec) {
+  examStore.startCustomExam({
+    type: 'arena12',
+    count,
+    timeLimit: timeSec,
+    title: `Đấu Trường 12 Dạng Toán Mới (${count} câu)`
+  })
+}
 
 function startTopicExam() {
   const topicObj = TOPICS.find(t => t.id === selectedTopic.value)

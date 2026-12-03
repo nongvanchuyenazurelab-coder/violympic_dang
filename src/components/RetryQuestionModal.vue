@@ -54,6 +54,18 @@
           v-model="retryAnswer"
         />
 
+        <MultiSelectChoiceQuestion
+          v-else-if="question.type === 'multi_select'"
+          :question="question"
+          v-model="retryAnswer"
+        />
+
+        <DragDropSlotsQuestion
+          v-else-if="question.type === 'drag_drop_slots'"
+          :question="question"
+          v-model="retryAnswer"
+        />
+
         <FillBlankQuestion
           v-else
           :question="question"
@@ -97,9 +109,11 @@ import { ref } from 'vue'
 import MatrixOrderQuestion from './questions/MatrixOrderQuestion.vue'
 import VerticalMathQuestion from './questions/VerticalMathQuestion.vue'
 import MultipleChoiceQuestion from './questions/MultipleChoiceQuestion.vue'
+import MultiSelectChoiceQuestion from './questions/MultiSelectChoiceQuestion.vue'
+import DragDropSlotsQuestion from './questions/DragDropSlotsQuestion.vue'
 import FillBlankQuestion from './questions/FillBlankQuestion.vue'
 import GeometryDiagram from './GeometryDiagram.vue'
-import { evaluateAnswer, gradeMatrixOrder, gradeVerticalMath } from '../utils/mathEvaluator'
+import { evaluateAnswer, gradeMatrixOrder, gradeVerticalMath, gradeDragDropSlots, gradeMultiSelect } from '../utils/mathEvaluator'
 import { soundManager } from '../utils/soundEffects'
 import { triggerStarBurst } from '../utils/confetti'
 
@@ -112,7 +126,13 @@ const props = defineProps({
 
 defineEmits(['close'])
 
-const retryAnswer = ref(props.question.type === 'matrix_order' || props.question.type === 'vertical_math' ? {} : '')
+const retryAnswer = ref(
+  props.question.type === 'matrix_order' || props.question.type === 'vertical_math' || props.question.type === 'drag_drop_slots'
+    ? {}
+    : props.question.type === 'multi_select'
+      ? []
+      : ''
+)
 const feedback = ref(null)
 
 function checkAnswer() {
@@ -128,6 +148,12 @@ function checkAnswer() {
     q.bottomDigits.forEach(d => { if (typeof d === 'object') boxes.push({ id: d.id, correctDigit: d.correct }) })
     const res = gradeVerticalMath(retryAnswer.value || {}, boxes)
     isCorrect = res.isFullyCorrect
+  } else if (q.type === 'drag_drop_slots') {
+    const res = gradeDragDropSlots(retryAnswer.value || {}, q.slots || [])
+    isCorrect = res.isFullyCorrect
+  } else if (q.type === 'multi_select') {
+    const res = gradeMultiSelect(retryAnswer.value || [], q.correctAnswer || [])
+    isCorrect = res.isCorrect
   } else {
     const res = evaluateAnswer(retryAnswer.value, q.correctAnswer, q)
     isCorrect = res.isCorrect

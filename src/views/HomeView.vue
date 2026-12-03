@@ -15,7 +15,7 @@
             Chào mừng {{ examStore.studentName }} đến với Đấu Trường Toán Học! 🌟
           </h1>
           <p class="text-white/90 text-base sm:text-lg font-medium leading-relaxed">
-            Cùng làm quen với cấu trúc đề thi Violympic chuẩn: Bảng số tăng dần, Đặt tính hàng dọc, Tìm X và các bài toán lời văn thực tế sinh động!
+            Cùng làm quen với cấu trúc đề thi Violympic chuẩn: Hình học trực quan, Kéo thả tư duy, Đặt tính hàng dọc, Tìm X và các bài toán lời văn sinh động!
           </p>
           
           <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
@@ -217,7 +217,7 @@
       <!-- Mascot Encouragement Box -->
       <div class="md:col-span-2">
         <MascotGuide mascot="bee" badge="Lời khuyên của Ong Vàng">
-          Chào <b>{{ examStore.studentName }}</b>! Khi làm bài bảng số tăng dần ở Bài 1, bé nhớ tính nhẩm cẩn thận từng phép tính rồi mới xếp thứ tự nhé. Hãy tự tin lên, bé chắc chắn sẽ giành được thật nhiều điểm 10! 🌟
+          Chào <b>{{ examStore.studentName }}</b>! Khi làm bài, bé nhớ đọc kỹ đề và quan sát thật kỹ hình minh họa trước khi điền đáp án nhé. Hãy tự tin lên, bé chắc chắn sẽ giành được thật nhiều điểm 10! 🌟
         </MascotGuide>
       </div>
 

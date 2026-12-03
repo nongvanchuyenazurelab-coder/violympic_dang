@@ -10,7 +10,7 @@
           10 Đề Luyện Tập & In Đề Violympic Toán 2
         </h1>
         <p class="text-slate-500 font-bold text-sm mt-1 max-w-2xl">
-          Đầy đủ 3 bài thi chuẩn: Bảng số tăng dần, Đặt tính ô vuông, Điền kết quả, Hình học có hình vẽ SVG và Toán có lời văn. Có thể làm trực tiếp trên máy hoặc in đề ra giấy cho bé luyện viết.
+          Trọn bộ đề Toán Tư Duy & Logic chuẩn Violympic: Quy luật toa tàu, Hình học trực quan SVG, Cân thăng bằng, Hoa quả và Toán thực tế. Có thể làm trên máy hoặc in đề ra giấy A4.
         </p>
       </div>
 

@@ -327,10 +327,26 @@ const filteredQuestions = computed(() => {
 function formatUserAnswer(q) {
   const ans = q.userAnswer
   if (ans === undefined || ans === null || ans === '') return '(Bé chưa điền câu trả lời)'
+  if (Array.isArray(ans)) {
+    if (ans.length === 0) return '(Bé chưa chọn đáp án)'
+    if (q.type === 'multi_select' && q.options) {
+      return ans
+        .map(v => {
+          const found = q.options.find(o => String(typeof o === 'object' ? o.value : o) === String(v))
+          return found ? (typeof found === 'object' ? found.label : found) : v
+        })
+        .join(', ')
+    }
+    return ans.join(', ')
+  }
   if (typeof ans === 'object') {
     if (q.type === 'matrix_order') {
       const count = Object.keys(ans).length
       return `Đã điền thứ tự cho ${count}/${q.items?.length || 0} ô`
+    }
+    if (q.type === 'drag_drop_slots') {
+      const vals = (q.slots || []).map(s => ans[s.id] || '?')
+      return vals.join(q.separator ? ` ${q.separator} ` : ' | ')
     }
     return JSON.stringify(ans)
   }
@@ -343,6 +359,17 @@ function formatCorrectAnswer(q) {
   }
   if (q.type === 'vertical_math') {
     return 'Điền đủ các chữ số thích hợp'
+  }
+  if (q.type === 'drag_drop_slots') {
+    return (q.slots || []).map(s => s.targetVal).join(q.separator ? ` ${q.separator} ` : ' | ')
+  }
+  if (q.type === 'multi_select' && Array.isArray(q.correctAnswer)) {
+    return q.correctAnswer
+      .map(v => {
+        const found = (q.options || []).find(o => String(typeof o === 'object' ? o.value : o) === String(v))
+        return found ? (typeof found === 'object' ? found.label : found) : v
+      })
+      .join(' ; ')
   }
   if (Array.isArray(q.correctAnswer)) {
     return q.correctAnswer.join(' hoặc ')

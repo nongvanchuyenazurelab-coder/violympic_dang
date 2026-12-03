@@ -139,6 +139,20 @@
               v-model="currentAnswer"
             />
 
+            <!-- Type 4b: Multi-Select Choice (Chọn nhiều đáp án đúng) -->
+            <MultiSelectChoiceQuestion
+              v-else-if="currentQuestion.type === 'multi_select'"
+              :question="currentQuestion"
+              v-model="currentAnswer"
+            />
+
+            <!-- Type 4c: Drag & Drop / Tap to Slots (Khối lập phương / Sắp xếp thứ tự) -->
+            <DragDropSlotsQuestion
+              v-else-if="currentQuestion.type === 'drag_drop_slots'"
+              :question="currentQuestion"
+              v-model="currentAnswer"
+            />
+
             <!-- Type 5: Fill in the blank (Điền số / biểu thức) -->
             <FillBlankQuestion
               v-else
@@ -246,6 +260,8 @@ import MatrixOrderQuestion from '../components/questions/MatrixOrderQuestion.vue
 import MatchPairsQuestion from '../components/questions/MatchPairsQuestion.vue'
 import VerticalMathQuestion from '../components/questions/VerticalMathQuestion.vue'
 import MultipleChoiceQuestion from '../components/questions/MultipleChoiceQuestion.vue'
+import MultiSelectChoiceQuestion from '../components/questions/MultiSelectChoiceQuestion.vue'
+import DragDropSlotsQuestion from '../components/questions/DragDropSlotsQuestion.vue'
 import FillBlankQuestion from '../components/questions/FillBlankQuestion.vue'
 import GeometryDiagram from '../components/GeometryDiagram.vue'
 
@@ -261,7 +277,11 @@ const currentQuestion = computed(() => exam.value?.questions?.[currentQuestionIn
 const currentAnswer = computed({
   get: () => {
     const qid = currentQuestion.value.id
-    return examStore.userAnswers[qid] ?? (currentQuestion.value.type === 'matrix_order' || currentQuestion.value.type === 'vertical_math' ? {} : '')
+    const qtype = currentQuestion.value.type
+    if (examStore.userAnswers[qid] !== undefined) return examStore.userAnswers[qid]
+    if (qtype === 'matrix_order' || qtype === 'vertical_math' || qtype === 'drag_drop_slots') return {}
+    if (qtype === 'multi_select') return []
+    return ''
   },
   set: (val) => {
     const qid = currentQuestion.value.id

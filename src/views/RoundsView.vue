@@ -10,7 +10,7 @@
           Trọn Bộ 18 Vòng Thi Violympic Toán 2
         </h1>
         <p class="text-slate-500 font-bold text-sm mt-1">
-          Luyện tập đầy đủ 3 bài thi mỗi vòng: Bảng số tăng dần, Đặt tính ô vuông, Điền kết quả và Cóc vàng tài ba
+          Luyện tập đa dạng các dạng bài mỗi vòng: Điền kết quả, Cặp bằng nhau, Đặt tính ô vuông, Hình học và Cóc vàng tài ba
         </p>
       </div>
 
@@ -66,7 +66,7 @@
           <!-- Structure Breakdown -->
           <div class="space-y-1.5 p-3 rounded-2xl bg-amber-50/60 border border-amber-200/60 text-xs font-bold text-slate-700">
             <div class="flex items-center gap-1.5">
-              <span class="text-amber-600">Bài 1:</span> Bảng số & Phép tính tăng dần
+              <span class="text-amber-600">Bài 1:</span> Cóc vàng tài ba / Trắc nghiệm nhanh
             </div>
             <div class="flex items-center gap-1.5">
               <span class="text-sky-600">Bài 2:</span> Điền kết quả / Cặp bằng nhau
